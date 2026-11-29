@@ -57,6 +57,7 @@
       color: #1b2a3a;
       padding: 7px 16px;
       border-radius: 30px;
+      transition: 0.2s; /* płynna zmiana po najechaniu */
     }
 
     .menu a:hover {
@@ -103,6 +104,7 @@
       border-radius: 10px;
       margin-right: 10px;
       margin-bottom: 10px;
+      transition: 0.2s;
     }
 
     .przycisk.glowny {
@@ -116,7 +118,17 @@
     }
 
     .przycisk:hover {
-      opacity: 0.85;
+      transform: translateY(-2px); /* przycisk lekko się unosi */
+      box-shadow: 0 6px 14px rgba(31, 78, 121, 0.25);
+    }
+
+    .przycisk.glowny:hover {
+      background-color: #163a5a;
+    }
+
+    .przycisk.drugi:hover {
+      border-color: #1f4e79;
+      color: #1f4e79;
     }
 
     /* ---------- Sekcje ---------- */
@@ -148,10 +160,20 @@
       border: 1px solid #d9e2ec;
       border-radius: 14px;
       padding: 22px;
+      transition: 0.25s;
     }
 
     .karta:hover {
       border-color: #1f4e79;
+      transform: translateY(-4px); /* karta się unosi */
+      box-shadow: 0 10px 24px rgba(31, 78, 121, 0.15);
+    }
+
+    /* Karta w sekcji Kontakt nie powinna się ruszać */
+    .kontakt .karta:hover {
+      transform: none;
+      box-shadow: none;
+      border-color: #d9e2ec;
     }
 
     .karta h3 {
@@ -201,6 +223,12 @@
       border: 1px solid #d9e2ec;
       border-radius: 12px;
       padding: 10px 16px;
+      transition: 0.2s;
+    }
+
+    .umiejetnosc:hover {
+      border-color: #1f4e79;
+      transform: translateY(-2px);
     }
 
     .umiejetnosc small {
@@ -211,6 +239,10 @@
     /* ---------- Kontakt ---------- */
     .kontakt p {
       margin: 0 0 8px;
+    }
+
+    .kontakt a:hover {
+      text-decoration: underline;
     }
 
     /* ---------- Stopka ---------- */
