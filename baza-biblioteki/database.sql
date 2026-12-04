@@ -115,10 +115,10 @@ INSERT INTO autorzy (autor_id, imie, nazwisko, kraj_pochodzenia) VALUES
 (1, 'George', 'Orwell', 'Wielka Brytania'),
 (2, 'J.R.R.', 'Tolkien', 'Wielka Brytania'),
 (3, 'Henryk', 'Sienkiewicz', 'Polska'),
-(4, 'Stanislaw', 'Lem', 'Polska'),
+(4, 'Stanisław', 'Lem', 'Polska'),
 (5, 'Agatha', 'Christie', 'Wielka Brytania'),
 (6, 'J.K.', 'Rowling', 'Wielka Brytania'),
-(7, 'Boleslaw', 'Prus', 'Polska'),
+(7, 'Bolesław', 'Prus', 'Polska'),
 (8, 'Adam', 'Mickiewicz', 'Polska'),
 (9, 'Frank', 'Herbert', 'USA'),
 (10, 'Arthur Conan', 'Doyle', 'Wielka Brytania');
@@ -126,20 +126,20 @@ INSERT INTO autorzy (autor_id, imie, nazwisko, kraj_pochodzenia) VALUES
 INSERT INTO ksiazki
 (ksiazka_id, tytul, isbn, rok_wydania, liczba_egzemplarzy, kategoria_id) VALUES
 (1, 'Rok 1984', '9780451524935', 1949, 3, 1),
-(2, 'Folwark zwierzecy', '9780451526342', 1945, 2, 1),
+(2, 'Folwark zwierzęcy', '9780451526342', 1945, 2, 1),
 (3, 'Hobbit', '9780261102217', 1937, 4, 2),
-(4, 'Wladca Pierscieni: Druzyna Pierscienia', '9780261103573', 1954, 3, 2),
+(4, 'Władca Pierścieni: Drużyna Pierścienia', '9780261103573', 1954, 3, 2),
 (5, 'Quo vadis', '9780140449136', 1896, 2, 3),
 (6, 'Solaris', '9780156027601', 1961, 3, 4),
 (7, 'Morderstwo w Orient Expressie', '9780062693662', 1934, 2, 5),
-(8, 'I nie bylo juz nikogo', '9780062073488', 1939, 2, 5),
-(9, 'Harry Potter i Kamien Filozoficzny', '9780747532699', 1997, 4, 2),
+(8, 'I nie było już nikogo', '9780062073488', 1939, 2, 5),
+(9, 'Harry Potter i Kamień Filozoficzny', '9780747532699', 1997, 4, 2),
 (10, 'Harry Potter i Komnata Tajemnic', '9780747538493', 1998, 3, 2),
 (11, 'Lalka', '9788307032112', 1890, 3, 1),
 (12, 'Pan Tadeusz', '9788377790007', 1834, 2, 1),
 (13, 'Diuna', '9780441172719', 1965, 3, 4),
 (14, 'Kongres futurologiczny', '9780156027731', 1971, 2, 4),
-(15, 'Pies Baskerville''ow', '9780451528018', 1902, 2, 5);
+(15, 'Pies Baskerville''ów', '9780451528018', 1902, 2, 5);
 
 INSERT INTO ksiazki_autorzy (ksiazka_id, autor_id) VALUES
 (1, 1), (2, 1),
@@ -157,14 +157,14 @@ INSERT INTO czytelnicy
 (czytelnik_id, imie, nazwisko, email, telefon, data_rejestracji) VALUES
 (1, 'Anna', 'Kowalska', 'anna.kowalska@example.com', '501100101', '2025-09-02'),
 (2, 'Piotr', 'Nowak', 'piotr.nowak@example.com', '501100102', '2025-09-05'),
-(3, 'Maria', 'Wisniewska', 'maria.wisniewska@example.com', '501100103', '2025-09-12'),
-(4, 'Jan', 'Wojcik', 'jan.wojcik@example.com', '501100104', '2025-10-01'),
-(5, 'Katarzyna', 'Kaminska', 'katarzyna.kaminska@example.com', '501100105', '2025-10-08'),
+(3, 'Maria', 'Wiśniewska', 'maria.wisniewska@example.com', '501100103', '2025-09-12'),
+(4, 'Jan', 'Wójcik', 'jan.wojcik@example.com', '501100104', '2025-10-01'),
+(5, 'Katarzyna', 'Kamińska', 'katarzyna.kaminska@example.com', '501100105', '2025-10-08'),
 (6, 'Tomasz', 'Lewandowski', 'tomasz.lewandowski@example.com', '501100106', '2025-10-15'),
-(7, 'Julia', 'Zielinska', 'julia.zielinska@example.com', '501100107', '2025-11-03'),
-(8, 'Michal', 'Szymanski', 'michal.szymanski@example.com', '501100108', '2025-11-10'),
-(9, 'Aleksandra', 'Dabrowska', 'aleksandra.dabrowska@example.com', '501100109', '2025-11-18'),
-(10, 'Filip', 'Kozlowski', 'filip.kozlowski@example.com', '501100110', '2025-12-01');
+(7, 'Julia', 'Zielińska', 'julia.zielinska@example.com', '501100107', '2025-11-03'),
+(8, 'Michał', 'Szymański', 'michal.szymanski@example.com', '501100108', '2025-11-10'),
+(9, 'Aleksandra', 'Dąbrowska', 'aleksandra.dabrowska@example.com', '501100109', '2025-11-18'),
+(10, 'Filip', 'Kozłowski', 'filip.kozlowski@example.com', '501100110', '2025-12-01');
 
 INSERT INTO wypozyczenia
 (wypozyczenie_id, ksiazka_id, czytelnik_id, data_wypozyczenia, termin_zwrotu, data_zwrotu) VALUES
