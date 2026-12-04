@@ -293,6 +293,86 @@
       font-size: 14px;
     }
 
+
+    /* Motyw jasny i ciemny */
+    :root { color-scheme: light; }
+    body[data-theme="dark"] {
+      color-scheme: dark; color: #edf3f6; background-color: #111a22;
+      background-image: linear-gradient(#1a2a36, #111a22 400px);
+    }
+    body[data-theme="dark"] .menu div { background:#1c2a35; border-color:#344957; }
+    body[data-theme="dark"] .menu a { color:#edf3f6; }
+    body[data-theme="dark"] .menu a:hover { background:#263b49; color:#9bd5e3; }
+    body[data-theme="dark"] .etykieta,
+    body[data-theme="dark"] .numer,
+    body[data-theme="dark"] .technologie span { background:#263b49; color:#9bd5e3; }
+    body[data-theme="dark"] .start h1 span { color:#9bd5e3; }
+    body[data-theme="dark"] .start p,
+    body[data-theme="dark"] .tekst,
+    body[data-theme="dark"] .karta p,
+    body[data-theme="dark"] .umiejetnosc small { color:#adbbc5; }
+    body[data-theme="dark"] h2 { border-bottom-color:#344957; }
+    body[data-theme="dark"] .karta {
+      background:#1c2a35; border-color:#344957; color:#edf3f6;
+    }
+    body[data-theme="dark"] .karta:hover { border-color:#9bd5e3; }
+    body[data-theme="dark"] .karta-wyrozniona {
+      background:#1d3440; border-color:#398ba1;
+      box-shadow:0 5px 16px rgba(0,0,0,.18);
+    }
+    body[data-theme="dark"] .karta-wyrozniona:hover {
+      border-color:#8bc5d5; box-shadow:0 10px 22px rgba(0,0,0,.25);
+    }
+    body[data-theme="dark"] .umiejetnosc {
+      background:#1c2a35; border-color:#344957; color:#edf3f6;
+    }
+    body[data-theme="dark"] .umiejetnosc:hover { border-color:#9bd5e3; }
+    body[data-theme="dark"] .przycisk.drugi {
+      background:#1c2a35; border-color:#344957; color:#edf3f6;
+    }
+    body[data-theme="dark"] .przycisk.drugi:hover {
+      background:#263b49; border-color:#9bd5e3; color:#9bd5e3;
+    }
+    body[data-theme="dark"] footer { border-top-color:#344957; color:#adbbc5; }
+
+    /* Płynne przejście kolorów */
+    body, .menu div, .menu a, .etykieta, .przycisk.drugi, h2, .tekst,
+    .karta, .karta p, .numer, .technologie span, .umiejetnosc,
+    .umiejetnosc small, footer, .theme-toggle {
+      transition: background-color .35s ease, color .35s ease,
+                  border-color .35s ease, box-shadow .35s ease;
+    }
+
+    /* Przełącznik motywu */
+    .menu { position:relative; }
+    .theme-toggle {
+      position:absolute; top:18px; right:0; display:grid; place-items:center;
+      width:44px; height:44px; padding:0; color:#1b2a3a; background:#fff;
+      border:1px solid #d9e2ec; border-radius:50%; cursor:pointer;
+      transition:background-color .35s ease,color .35s ease,border-color .35s ease,transform .2s ease;
+    }
+    .theme-toggle:hover { color:#1f4e79; border-color:#8bc5d5; transform:rotate(12deg); }
+    .theme-toggle:focus-visible { outline:3px solid #8bc5d5; outline-offset:3px; }
+    .theme-toggle svg {
+      width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8;
+      stroke-linecap:round; stroke-linejoin:round;
+    }
+    .theme-toggle .icon-moon { display:none; }
+    body[data-theme="dark"] .theme-toggle { color:#edf3f6; background:#1c2a35; border-color:#344957; }
+    body[data-theme="dark"] .theme-toggle .icon-sun { display:none; }
+    body[data-theme="dark"] .theme-toggle .icon-moon { display:block; }
+
+    @media (max-width:700px) {
+      .menu { padding-right:48px; }
+      .theme-toggle { width:40px; height:40px; }
+      .menu a { padding:7px 9px; font-size:13px; }
+    }
+    @media (max-width:420px) {
+      .menu div { padding:4px; }
+      .menu a { padding:6px 7px; font-size:12px; }
+      .theme-toggle { width:36px; height:36px; }
+    }
+
     /* ---------- Telefon ---------- */
     @media (max-width: 700px) {
       .projekty {
@@ -321,6 +401,17 @@
         <a href="#umiejetnosci">Umiejętności</a>
         <a href="#kontakt">Kontakt</a>
       </div>
+      <button class="theme-toggle" id="themeToggle" type="button"
+              aria-label="Włącz ciemny motyw" aria-pressed="false"
+              title="Włącz ciemny motyw">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15.1Z"></path>
+        </svg>
+      </button>
     </nav>
 
     <!-- Górna część -->
@@ -420,5 +511,37 @@
   <footer>
     <div class="kontener">© 2026 Jakub Dzwonek</div>
   </footer>
+
+  <script>
+    // Przełączanie motywu jasnego i ciemnego z zapamiętywaniem wyboru.
+    (() => {
+      const button = document.getElementById("themeToggle");
+
+      function setTheme(theme) {
+        const dark = theme === "dark";
+        document.body.dataset.theme = dark ? "dark" : "light";
+        const label = dark ? "Włącz jasny motyw" : "Włącz ciemny motyw";
+        button.setAttribute("aria-label", label);
+        button.setAttribute("title", label);
+        button.setAttribute("aria-pressed", String(dark));
+      }
+
+      let savedTheme = "light";
+      try {
+        savedTheme = localStorage.getItem("portfolio-theme") || "light";
+      } catch (error) {}
+
+      setTheme(savedTheme === "dark" ? "dark" : "light");
+
+      button.addEventListener("click", () => {
+        const nextTheme = document.body.dataset.theme === "dark" ? "light" : "dark";
+        setTheme(nextTheme);
+        try {
+          localStorage.setItem("portfolio-theme", nextTheme);
+        } catch (error) {}
+      });
+    })();
+  </script>
+
 </body>
 </html>
