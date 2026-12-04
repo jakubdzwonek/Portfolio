@@ -214,20 +214,27 @@
     /* ---------- Przyciski w projektach ---------- */
     .przycisk-projektu {
       display: inline-block;
-      background-color: #1f4e79;
+      background-color: #08758e;
       color: white;
       padding: 9px 16px;
       border-radius: 8px;
       font-size: 14px;
+      font-weight: bold;
       margin-top: 8px;
       transition: 0.2s;
     }
 
-    .przycisk-projektu:hover {
-      background-color: #163a5a;
+    .przycisk-projektu:hover,
+    .przycisk-projektu:focus {
+      background-color: #075d72;
       color: white;
       transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(31, 78, 121, 0.2);
+      box-shadow: 0 6px 14px rgba(8, 117, 142, 0.28);
+    }
+
+    .przycisk-projektu:focus-visible {
+      outline: 3px solid #8bc5d5;
+      outline-offset: 3px;
     }
 
     /* ---------- Umiejętności ---------- */
@@ -333,15 +340,6 @@
           <h3>Baza danych biblioteki</h3>
           <p>Projekt i obsługa bazy danych: tabele, relacje i zapytania.</p>
           <div class="technologie"><span>SQL</span><span>MySQL</span></div>
-
-          <!-- Podmień adres na link do repozytorium GitHub -->
-          <a
-            class="przycisk-projektu"
-            href="https://github.com/jakubdzwonek/Portfolio/tree/main/baza-biblioteki"
-            target="_blank"
-            rel="noopener noreferrer">
-            Zobacz projekt
-          </a>
         </div>
 
         <div class="karta">
