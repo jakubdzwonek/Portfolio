@@ -169,6 +169,18 @@
       box-shadow: 0 10px 24px rgba(31, 78, 121, 0.15);
     }
 
+    /* Delikatne wyróżnienie projektu, który można otworzyć online */
+    .karta-wyrozniona {
+      background-color: #f7fcfd;
+      border: 2px solid #8BC5D5;
+      box-shadow: 0 5px 16px rgba(8, 117, 142, 0.10);
+    }
+
+    .karta-wyrozniona:hover {
+      border-color: #08758e;
+      box-shadow: 0 10px 22px rgba(8, 117, 142, 0.16);
+    }
+
     /* Karta w sekcji Kontakt nie powinna się ruszać */
     .kontakt .karta:hover {
       transform: none;
@@ -214,14 +226,15 @@
     /* ---------- Przyciski w projektach ---------- */
     .przycisk-projektu {
       display: inline-block;
-      background-color: #22323D;
-      color: #8BC5D5;
-      padding: 9px 16px;
+      background-color: #08758e;
+      color: white;
+      padding: 12px 21px;
       border-radius: 8px;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: bold;
-      margin-top: 8px;
+      margin-top: 10px;
       transition: 0.2s;
+      box-shadow: 0 3px 9px rgba(8, 117, 142, 0.18);
     }
 
     .przycisk-projektu:hover,
@@ -350,7 +363,7 @@
         </div>
 
         <!-- Projekt 3: Strona myjni -->
-        <div class="karta">
+        <div class="karta karta-wyrozniona">
           <div class="numer">3</div>
           <h3>Strona myjni</h3>
           <p>Responsywna strona firmowa z ofertą usług.</p>
