@@ -1,14 +1,13 @@
-# Diagram relacji (ERD)
+# Diagram relacji bazy biblioteki
 
-Poniższy diagram przedstawia tabele i ich powiązania w bazie `biblioteka_demo`.
+Diagram przedstawia pięć tabel i ich powiązania w bazie danych biblioteka_demo.
 
 ```mermaid
 erDiagram
     KATEGORIE ||--o{ KSIAZKI : "ma"
-    KSIAZKI ||--o{ KSIAZKI_AUTORZY : "jest przypisana"
-    AUTORZY ||--o{ KSIAZKI_AUTORZY : "jest autorem"
+    AUTORZY ||--o{ KSIAZKI : "napisal"
     KSIAZKI ||--o{ WYPOZYCZENIA : "wystepuje w"
-    CZYTELNICY ||--o{ WYPOZYCZENIA : "wykonuje"
+    CZYTELNICY ||--o{ WYPOZYCZENIA : "ma"
 
     KATEGORIE {
         int kategoria_id PK
@@ -27,14 +26,10 @@ erDiagram
         int ksiazka_id PK
         varchar tytul
         varchar isbn UK
-        smallint rok_wydania
-        tinyint liczba_egzemplarzy
+        int rok_wydania
+        int liczba_egzemplarzy
+        int autor_id FK
         int kategoria_id FK
-    }
-
-    KSIAZKI_AUTORZY {
-        int ksiazka_id PK, FK
-        int autor_id PK, FK
     }
 
     CZYTELNICY {
@@ -58,9 +53,9 @@ erDiagram
 
 ## Opis relacji
 
-1. **Kategorie → książki (1:N):** jedna kategoria może zawierać wiele książek, a każda książka należy do jednej kategorii.
-2. **Książki ↔ autorzy (N:M):** książka może mieć kilku autorów, a autor może napisać wiele książek. Relację obsługuje tabela `ksiazki_autorzy`.
-3. **Książki → wypożyczenia (1:N):** jedna książka może pojawiać się w wielu wypożyczeniach w różnym czasie.
-4. **Czytelnicy → wypożyczenia (1:N):** jeden czytelnik może mieć wiele wypożyczeń.
+1. **Kategorie – książki (1:N):** jedna kategoria może mieć wiele książek. Każda książka należy do jednej kategorii.
+2. **Autorzy – książki (1:N):** jeden autor może napisać wiele książek. Każda książka ma jednego autora.
+3. **Książki – wypożyczenia (1:N):** jedna książka może być wypożyczana wiele razy.
+4. **Czytelnicy – wypożyczenia (1:N):** jeden czytelnik może mieć wiele wypożyczeń.
 
-`PK` oznacza klucz główny, `FK` klucz obcy, a `UK` ograniczenie unikalności.
+PK oznacza klucz główny, FK oznacza klucz obcy, a UK oznacza wartość unikalną.

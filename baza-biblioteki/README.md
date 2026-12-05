@@ -1,38 +1,45 @@
 # Baza danych biblioteki
 
-Projekt edukacyjny wykonany w SQL i MySQL. Baza przechowuje informacje o książkach, autorach, czytelnikach, kategoriach oraz wypożyczeniach.
+Prosty projekt szkolny wykonany w SQL i MySQL. Baza przechowuje informacje o książkach, autorach, czytelnikach, kategoriach i wypożyczeniach.
 
-## Zawartość repozytorium
+## Pliki projektu
 
-- `database.sql` — tworzy bazę, tabele, relacje i dodaje przykładowe dane.
-- `queries.sql` — zestaw przykładowych zapytań do pracy z bazą.
-- `diagram-relacji.md` — diagram ERD i opis powiązań między tabelami.
+- database.sql – tworzy bazę, tabele i dodaje przykładowe dane.
+- queries.sql – zawiera przykładowe zapytania SQL.
+- diagram-relacji.md – pokazuje tabele i ich relacje.
 
 ## Technologie
 
-- MySQL 8.0.16 lub nowszy
+- MySQL lub MariaDB
 - SQL
-- phpMyAdmin (do wygodnego importu i przeglądania bazy)
+- phpMyAdmin (np. w XAMPP)
 
-## Struktura bazy
+## Tabele w bazie
 
-Baza zawiera sześć tabel:
-
-| Tabela | Przeznaczenie |
+| Tabela | Co przechowuje |
 |---|---|
-| `kategorie` | Kategorie książek |
-| `autorzy` | Dane autorów |
-| `ksiazki` | Dane książek i ich kategorii |
-| `ksiazki_autorzy` | Tabela łącząca książki z autorami |
-| `czytelnicy` | Dane czytelników biblioteki |
-| `wypozyczenia` | Historia i status wypożyczeń |
+| kategorie | Nazwy i opisy kategorii książek |
+| autorzy | Imiona, nazwiska i kraje pochodzenia autorów |
+| ksiazki | Informacje o książkach, ich autorach i kategoriach |
+| czytelnicy | Dane czytelników |
+| wypozyczenia | Informacje o wypożyczeniu i zwrocie książek |
 
-Relacja między książkami i autorami jest typu wiele-do-wielu. Została zrealizowana przez tabelę pośrednią `ksiazki_autorzy`.
+Każda książka ma jednego autora i należy do jednej kategorii. Jeden autor może mieć w bazie wiele książek. Jeden czytelnik może mieć wiele wypożyczeń.
+
+## Jak uruchomić projekt?
+
+1. Uruchom MySQL w XAMPP.
+2. Otwórz phpMyAdmin.
+3. Wybierz zakładkę importowania.
+4. Wybierz plik database.sql i zaimportuj go.
+5. Otwórz plik queries.sql, aby uruchomić przykładowe zapytania.
 
 ## Diagram
 
-Diagram ERD znajduje się w pliku [diagram-relacji.md](diagram-relacji.md). GitHub wyświetla diagram Mermaid bezpośrednio w podglądzie pliku.
+Diagram relacji znajduje się w pliku [diagram-relacji.md](diagram-relacji.md). GitHub wyświetla diagram Mermaid w podglądzie tego pliku.
 
-## Ważne
+## Ważne informacje
 
-Dane czytelników i wypożyczeń są przykładowe i fikcyjne. Projekt służy do nauki relacyjnych baz danych, kluczy głównych i obcych, relacji oraz zapytań SQL.
+Plik database.sql usuwa i tworzy od nowa tabele projektu, a następnie dodaje przykładowe dane. Nie uruchamiaj go w bazie, w której przechowujesz ważne dane.
+
+Dane czytelników i wypożyczeń są przykładowe. Projekt służy do nauki podstaw SQL, tabel, kluczy głównych i obcych oraz prostych relacji między tabelami.
